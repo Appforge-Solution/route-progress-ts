@@ -1,0 +1,70 @@
+{
+  "name": "@appforge-solution/route-progress-ts",
+  "version": "0.1.0",
+  "description": "Live route progress for ride-hailing, delivery and fleet maps: zero-gap traveled/remaining polyline split, loop-safe snapping, smooth vehicle heading, off-route reroute hysteresis and epoch-guarded trip streams. Zero runtime dependencies.",
+  "license": "MIT",
+  "author": "AppForge Solution Kft. (https://appforge.hu)",
+  "repository": "github:Appforge-Solution/route-progress-ts",
+  "homepage": "https://github.com/Appforge-Solution/route-progress-ts#readme",
+  "bugs": "https://github.com/Appforge-Solution/route-progress-ts/issues",
+  "keywords": [
+    "route-progress",
+    "polyline",
+    "polyline6",
+    "map-matching",
+    "snap-to-route",
+    "reroute",
+    "off-route",
+    "vehicle-heading",
+    "eta",
+    "ride-hailing",
+    "delivery",
+    "fleet-tracking",
+    "maplibre",
+    "mapbox",
+    "react-native",
+    "osrm",
+    "valhalla",
+    "typescript"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "llms.txt",
+    "skills"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --target es2022 --dts --clean --no-splitting",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test": "vitest run",
+    "pretest": "npm run build",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsup": "^8.5.1",
+    "typescript": "5.9",
+    "vitest": "^4.1.12"
+  },
+  "dependencies": {}
+}
