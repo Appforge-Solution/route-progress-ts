@@ -1,7 +1,8 @@
 # route-progress-ts
 
 [![CI](https://github.com/Appforge-Solution/route-progress-ts/actions/workflows/ci.yml/badge.svg)](https://github.com/Appforge-Solution/route-progress-ts/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/@appforge-solution/route-progress-ts.svg)](https://www.npmjs.com/package/@appforge-solution/route-progress-ts)
+[![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6)](tsconfig.json)
+[![Zero runtime dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen)](package.json)
 [![License MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Live route progress for ride-hailing, food delivery, courier and fleet maps. One small, dependency-free TypeScript package handles five problems that map SDKs leave to you:
@@ -133,11 +134,15 @@ for await (const update of streams.subscribe(tripId, { signal: controller.signal
 - Distances are meters, speeds m/s, durations seconds, times milliseconds. Bearings are degrees clockwise from true north.
 - Distances use a spherical Earth (mean radius 6,371,008.8 m). The error against WGS84 is up to about 0.5 %, which is fine for progress and ETA but not for surveying.
 
-## Companion projects
+## Companion packages
 
-- [go-routing-resilience](https://github.com/Appforge-Solution/go-routing-resilience): Valhalla/OSRM client with explicit fallback provenance and polyline6 output that this package decodes directly.
-- [go-geo-dispatch](https://github.com/Appforge-Solution/go-geo-dispatch): dispatch engine with expanding-radius offer waves and per-unit leases, so no driver is offered two jobs at once.
-- [go-fare-engine](https://github.com/Appforge-Solution/go-fare-engine): metered fares, airport transfers and VAT settlement. Feed it road distances, never straight-line fallback distances.
+Other open-source mobility packages from AppForge:
+
+- [go-geo-dispatch](https://github.com/Appforge-Solution/go-geo-dispatch): Go dispatch engine with expanding-radius offer waves, per-unit leases and holding zones.
+- [go-routing-resilience](https://github.com/Appforge-Solution/go-routing-resilience): Go Valhalla/OSRM client with explicit fallback provenance, shadow comparisons and ETA calibration.
+- [go-fare-engine](https://github.com/Appforge-Solution/go-fare-engine): Go fare engine for taximeters, airport transfers, meter review and VAT-inclusive settlement.
+
+Need this built into a production system? See AppForge's [logistics and mobility software development](https://appforge.hu/en/software-development-logistics/).
 
 ## Development and agent integration
 

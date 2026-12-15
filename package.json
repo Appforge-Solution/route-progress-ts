@@ -3,10 +3,18 @@
   "version": "0.1.0",
   "description": "Live route progress for ride-hailing, delivery and fleet maps: zero-gap traveled/remaining polyline split, loop-safe snapping, smooth vehicle heading, off-route reroute hysteresis and epoch-guarded trip streams. Zero runtime dependencies.",
   "license": "MIT",
-  "author": "AppForge Solution Kft. (https://appforge.hu)",
-  "repository": "github:Appforge-Solution/route-progress-ts",
+  "author": {
+    "name": "AppForge Solution Kft.",
+    "url": "https://appforge.hu"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Appforge-Solution/route-progress-ts.git"
+  },
   "homepage": "https://github.com/Appforge-Solution/route-progress-ts#readme",
-  "bugs": "https://github.com/Appforge-Solution/route-progress-ts/issues",
+  "bugs": {
+    "url": "https://github.com/Appforge-Solution/route-progress-ts/issues"
+  },
   "keywords": [
     "route-progress",
     "polyline",
