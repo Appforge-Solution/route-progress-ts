@@ -1,0 +1,20 @@
+# @appforge-solution/route-progress-ts
+
+> Zero-dependency TypeScript engine for live route progress on ride-hailing, delivery, courier and fleet maps: zero-gap traveled/remaining polyline split, loop-safe snapping, spin-free vehicle heading, off-route reroute hysteresis, offline fallback provenance and session-epoch trip streams. Runs in React Native/Expo, browsers, Node 22+, Bun and Cloudflare Workers. Maintained by [AppForge Solution Kft.](https://appforge.hu).
+
+- [README](https://github.com/Appforge-Solution/route-progress-ts/blob/main/README.md) covers installation, the tracker quickstart, every building block, units and companion projects.
+- [Agent skill](https://github.com/Appforge-Solution/route-progress-ts/blob/main/skills/route-progress-ts/SKILL.md) describes the integration workflow.
+- [Security](https://github.com/Appforge-Solution/route-progress-ts/blob/main/SECURITY.md) covers untrusted input, memory bounds and private reporting.
+
+Install with `npm install @appforge-solution/route-progress-ts`. Install the skill with `npx skills add Appforge-Solution/route-progress-ts`.
+
+## Workflow
+
+1. Decode the router geometry: `decodePolyline(encoded, 6)` for OSRM `polyline6`, Valhalla and `go-routing-resilience`; precision 5 for Google/OSRM defaults. Points are `{ lat, lon }` (latitude first).
+2. `const tracker = new RouteProgressTracker()`; `tracker.updateRoute(points, durationSec)`. For an unreachable router use `tracker.updateRoute(buildOfflineFallbackPath(origin, destination), null)`.
+3. For every location call `tracker.pushFix({ lat, lon, timestampMs, speedMs?, headingDeg?, accuracyMeters? })`. Check `result.accepted`; rejections carry `reason` (`invalid_fix`, `low_accuracy`, `stale_timestamp`, `implausible_jump`, `no_route`) and never throw. Progress only moves forward, by no more than the time, displacement and next-U-turn bounds; jumps re-anchor only after a steadily moving run of rejected fixes, never on a frozen or jittering cluster.
+4. Draw `result.traveled` and `result.remaining` (GeoJSON via `toGeoJsonLineString`, which is `[lon, lat]`). They share `result.snap.snappedPoint`, so there is no gap. Rotate the marker with `result.rotationDeg` (unwrapped), not `headingDeg`.
+5. When `result.reroute.shouldReroute` is true, request one new route, then `updateRoute`. On failure call `tracker.rerouteController.acknowledgeRerouteFailure()`. Reasons: `on_route`, `below_consecutive_threshold`, `cooldown`, `fallback_suppressed`, `same_grid_cell`, `off_route_confirmed`.
+6. For live feeds: `const epoch = registry.beginSession(tripId)` on each (re)connect (frames for unknown trips need an epoch above every forgotten trip's, which `beginSession` guarantees), captured per connection (never a shared mutable variable), `registry.publish({ tripId, sessionEpoch: epoch, sequence, timestampMs, data: fix })`, and consume `for await (const u of registry.subscribe(tripId, { signal }))`.
+
+Lower-level functions: `nearestOnPath(path, point, { minDistanceAlongMeters, maxDistanceAlongMeters })`, `splitPathAtPoint`, `splitPathAtDistance`, `interpolateAlong`, `preparePath`, `bearingDeg`, `bearingIfMoved(prev, next, minMeters = 3)`, `shortestBearingDelta(from, to)` in [-180, 180), `HeadingSmoother`, `RerouteController`, `quantizeOffset`. Units: meters, m/s, seconds, milliseconds, degrees from true north. Invalid arguments throw `RouteProgressError` with `code`.
